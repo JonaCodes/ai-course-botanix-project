@@ -1,6 +1,6 @@
 import { writeFileSync } from "node:fs";
 
-const snapshot = Date.parse("2026-12-06");
+const snapshot = Date.parse("2020-04-02");
 const millisecondsPerDay = 86_400_000;
 let seed = 20261206;
 

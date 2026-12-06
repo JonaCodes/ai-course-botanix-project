@@ -1,6 +1,6 @@
 # Harvest data
 
-These CSVs contain synthetic records as of `2026-12-06`. Dates use `YYYY-MM-DD`.
+These CSVs contain synthetic records as of `2020-04-02`. Dates use `YYYY-MM-DD`.
 
 | File            | Records                                                                               |
 | --------------- | ------------------------------------------------------------------------------------- |

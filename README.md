@@ -8,4 +8,4 @@ From this directory, use Node.js 24 or newer. Run `npm run init-setup` once to c
 
 Run `npm run doctor` to check setup and browser availability. The harvest data and regeneration command are documented in [`data/README.md`](data/README.md).
 
-The [harvest CSVs](data/README.md) use December 6, 2026 as their reference date. The supplier catalog uses the same plant names.
+The [harvest CSVs](data/README.md) use April 2, 2020 as their reference date. The supplier catalog uses the same plant names.
