@@ -1,0 +1,18 @@
+# Facilitator-only project notes and answer material
+/.facilitator/
+/docs/
+/handoffs/
+
+# Local dependencies and generated output
+node_modules/
+.eve/
+.output/
+.vercel/
+/.browsers/
+
+# Local credentials and editor/OS files
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store

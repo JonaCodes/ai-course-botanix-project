@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node --input-type=commonjs -e \"try{const c=require('node:child_process');const p=require('node:path');const root=c.execFileSync('git',['rev-parse','--show-toplevel'],{encoding:'utf8'}).trim();const r=c.spawnSync(process.execPath,[p.join(root,'.project/hooks/guard.mjs')],{stdio:'inherit'});process.exit(r.status===0?0:2)}catch{console.error('Project guardrail could not start.');process.exit(2)}\""
+          }
+        ]
+      }
+    ]
+  }
+}
