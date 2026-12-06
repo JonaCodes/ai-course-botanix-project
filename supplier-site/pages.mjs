@@ -206,7 +206,14 @@ function plantPage(plant, offers, params) {
           )}
           <button type="submit">Apply</button>
         </form>
+        ${matches.length ? `<p class="quote-terms">Build a quote in 100 g steps. For each supplier, the first 100 g is full price. Each extra 100 g takes another 1% off that supplier’s entire line, up to 5%.</p>` : ""}
         ${matches.length ? offerList(matches, "supplier") : "<p>No matching offers.</p>"}
+        ${
+          matches.length
+            ? `<div class="quote-total"><span>Quote total</span><output id="quote-total">0 g · $0.00</output></div>
+        <script type="module" src="/quote.js"></script>`
+            : ""
+        }
       </section>
     </div>`;
 }
@@ -277,9 +284,21 @@ function offerList(offers, label) {
         </div>
         ${arrow}
       </a>
+      ${label === "supplier" ? quoteControls(offer) : ""}
     </li>`;
     })
     .join("")}</ul>`;
+}
+
+function quoteControls(offer) {
+  const supplier = escapeHtml(offer.supplier.name);
+  return `<div class="quote-line" data-stock="${offer.stockGrams}" data-price="${offer.cents}" data-unit="${offer.supplier.quoteGrams}">
+    <div class="quote-buttons">
+      <button type="button" data-remove aria-label="Remove 100 g from ${supplier}" disabled>−100 g</button>
+      <button type="button" data-add aria-label="Add 100 g from ${supplier}">+100 g</button>
+    </div>
+    <output aria-label="Quote from ${supplier}">0 g · $0.00</output>
+  </div>`;
 }
 
 function offerPage(offer) {
@@ -302,6 +321,7 @@ function offerPage(offer) {
           <dl class="specifications">
             ${specifications.map(([name, value]) => `<div><dt>${name}</dt><dd>${value}</dd></div>`).join("")}
           </dl>
+          <p><a href="/botanicals/${plant.id}?form=${encodeURIComponent(offer.form)}&amp;origin=${encodeURIComponent(offer.origin)}#offers-title">Build a quote</a></p>
         </div>
       </article>
     </div>`;

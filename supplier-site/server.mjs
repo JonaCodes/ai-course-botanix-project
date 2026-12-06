@@ -9,6 +9,7 @@ const publicDirectory = new URL("./public/", import.meta.url);
 const applicationFile = fileURLToPath(import.meta.url);
 const contentTypes = {
   css: "text/css; charset=utf-8",
+  js: "text/javascript; charset=utf-8",
   webp: "image/webp",
 };
 
@@ -23,7 +24,9 @@ export async function createSupplierServer() {
     try {
       const url = new URL(request.url, "http://127.0.0.1");
       const path = url.pathname.replace(/\/+$/, "") || "/";
-      const asset = path.match(/^\/(styles\.css|images\/[a-z-]+\.webp)$/);
+      const asset = path.match(
+        /^\/(styles\.css|quote\.js|images\/[a-z-]+\.webp)$/,
+      );
       if (asset) {
         const type = contentTypes[asset[1].split(".").at(-1)];
         const content = await readFile(new URL(asset[1], publicDirectory));
@@ -32,14 +35,32 @@ export async function createSupplierServer() {
       }
 
       const page = renderPage(path, url.searchParams, catalog);
-      respond(response, request.method, page.status, "text/html; charset=utf-8", page.html);
+      respond(
+        response,
+        request.method,
+        page.status,
+        "text/html; charset=utf-8",
+        page.html,
+      );
     } catch (error) {
       if (error.code === "ENOENT") {
-        respond(response, request.method, 404, "text/plain; charset=utf-8", "Not found");
+        respond(
+          response,
+          request.method,
+          404,
+          "text/plain; charset=utf-8",
+          "Not found",
+        );
         return;
       }
       console.error(error);
-      respond(response, request.method, 500, "text/plain; charset=utf-8", "Request failed");
+      respond(
+        response,
+        request.method,
+        500,
+        "text/plain; charset=utf-8",
+        "Request failed",
+      );
     }
   });
 }
