@@ -1,0 +1,710 @@
+[
+  {
+    "thread_id": "THR-001",
+    "subject": "Missed Friday bench slot",
+    "messages": [
+      {
+        "message_id": "MSG-001",
+        "in_reply_to": null,
+        "sent_at": "2020-01-03T16:13:00+01:00",
+        "sender": "ines@brindleworks.example",
+        "to": ["anna@botanix.example"],
+        "body": "Anna, I'm frustrated that the peppermint arrived this afternoon. You promised it before our Friday morning trial. We had to give the bench to someone else. Please explain what went wrong."
+      }
+    ]
+  },
+  {
+    "thread_id": "THR-002",
+    "subject": "January seed call-off",
+    "messages": [
+      {
+        "message_id": "MSG-002",
+        "in_reply_to": null,
+        "sent_at": "2020-01-06T08:05:00+01:00",
+        "sender": "michael@botanix.example",
+        "to": ["liv@selssen.example"],
+        "body": "Liv, we're renewing the monthly call-off for lemon balm. Selssen is our only supplier for these seeds, so I'd like to keep a fixed delivery of 600 seeds each month. Can you send January's to goods-in as usual?"
+      },
+      {
+        "message_id": "MSG-005",
+        "in_reply_to": "MSG-002",
+        "sent_at": "2020-01-06T11:15:00+01:00",
+        "sender": "liv@selssen.example",
+        "to": ["michael@botanix.example"],
+        "body": "Yes. Our driver delivered the January envelope this morning, 600 lemon balm seeds on slip S-101. The same quantity is booked for next month."
+      }
+    ]
+  },
+  {
+    "thread_id": "THR-004",
+    "subject": "Chamomile refill",
+    "messages": [
+      {
+        "message_id": "MSG-006",
+        "in_reply_to": null,
+        "sent_at": "2020-01-06T11:20:00+01:00",
+        "sender": "theo@rivermillblends.example",
+        "to": ["michael@botanix.example"],
+        "body": "Michael, this is the second time I've opened our usual chamomile order and found you have none left. It's getting hard to plan a blend around an ingredient we can't buy."
+      }
+    ]
+  },
+  {
+    "thread_id": "THR-007",
+    "subject": "Split bag in carton",
+    "messages": [
+      {
+        "message_id": "MSG-011",
+        "in_reply_to": null,
+        "sent_at": "2020-01-08T14:27:00+01:00",
+        "sender": "nia@larkspurlab.example",
+        "to": ["anna@botanix.example"],
+        "body": "There was a split down the seam of the calendula bag. Loose petals went everywhere when I opened the box. I'm unhappy with how this was packed and would like a replacement."
+      }
+    ]
+  },
+  {
+    "thread_id": "THR-009",
+    "subject": "Courier after closing",
+    "messages": [
+      {
+        "message_id": "MSG-013",
+        "in_reply_to": null,
+        "sent_at": "2020-01-10T08:34:00+01:00",
+        "sender": "ivo@northquaymixing.example",
+        "to": ["michael@botanix.example"],
+        "body": "We stayed open an extra hour for the basil you said would be here by four. The van finally turned up this morning. That's a wasted evening for my team, Michael."
+      }
+    ]
+  },
+  {
+    "thread_id": "THR-011",
+    "subject": "Peppermint availability",
+    "messages": [
+      {
+        "message_id": "MSG-016",
+        "in_reply_to": null,
+        "sent_at": "2020-01-13T11:41:00+01:00",
+        "sender": "mae@copperfinch.example",
+        "to": ["anna@botanix.example"],
+        "body": "Anna, I'm disappointed to find peppermint sold out again. I went to place our regular order this morning and had to take the work elsewhere."
+      }
+    ]
+  },
+  {
+    "thread_id": "THR-012",
+    "subject": "Lemon balm harvest estimate",
+    "messages": [
+      {
+        "message_id": "MSG-017",
+        "in_reply_to": null,
+        "sent_at": "2020-01-14T14:05:00+01:00",
+        "sender": "steph@botanix.example",
+        "to": ["anna@botanix.example"],
+        "body": "Anna, I’m filling in the worksheet for the lemon balm seeds we got from Selssen last week. How many kilos of fresh lemon balm should I plan for per 100 seeds?"
+      },
+      {
+        "message_id": "MSG-018",
+        "in_reply_to": "MSG-017",
+        "sent_at": "2020-01-14T14:41:00+01:00",
+        "sender": "anna@botanix.example",
+        "to": ["steph@botanix.example"],
+        "body": "Use 1 kg of saleable fresh lemon balm per 100 seeds sown. That's the planning yield from our recent runs, including the usual losses. I've pencilled it into my copy too."
+      }
+    ]
+  },
+  {
+    "thread_id": "THR-013",
+    "subject": "This cut varies too much",
+    "messages": [
+      {
+        "message_id": "MSG-019",
+        "in_reply_to": null,
+        "sent_at": "2020-01-15T14:48:00+01:00",
+        "sender": "raul@elmglass.example",
+        "to": ["michael@botanix.example"],
+        "body": "Michael, we opened the two sage bags side by side. One is mostly even leaves and the other is full of coarse stems. We can't use them interchangeably. Please take this up with the growers."
+      }
+    ]
+  },
+  {
+    "thread_id": "THR-014",
+    "subject": "Thursday intake",
+    "messages": [
+      {
+        "message_id": "MSG-020",
+        "in_reply_to": null,
+        "sent_at": "2020-01-17T08:55:00+01:00",
+        "sender": "beth@willowarch.example",
+        "to": ["anna@botanix.example"],
+        "body": "We booked someone to receive the lemon balm yesterday and it only turned up today. I'm annoyed we're paying staff to wait for deliveries that miss the agreed day."
+      }
+    ]
+  },
+  {
+    "thread_id": "THR-015",
+    "subject": "Empty calendula bin",
+    "messages": [
+      {
+        "message_id": "MSG-022",
+        "in_reply_to": null,
+        "sent_at": "2020-01-20T11:02:00+01:00",
+        "sender": "omar@dunefield.example",
+        "to": ["michael@botanix.example"],
+        "body": "Michael, I tried to order calendula for our next run. Your desk says every bag is spoken for. We're disappointed you can't supply what we've been buying from you each month."
+      }
+    ]
+  },
+  {
+    "thread_id": "THR-016",
+    "subject": "January invoice rate",
+    "messages": [
+      {
+        "message_id": "MSG-027",
+        "in_reply_to": null,
+        "sent_at": "2020-01-22T14:09:00+01:00",
+        "sender": "hana@kestrelhouse.example",
+        "to": ["anna@botanix.example"],
+        "body": "Anna, the rate on our January invoice is higher than the rate you confirmed in writing. I shouldn't have to dispute an agreed price. Please send a corrected invoice."
+      }
+    ]
+  },
+  {
+    "thread_id": "THR-017",
+    "subject": "Basil for yesterday's run",
+    "messages": [
+      {
+        "message_id": "MSG-029",
+        "in_reply_to": null,
+        "sent_at": "2020-01-24T08:16:00+01:00",
+        "sender": "luc@morningkiln.example",
+        "to": ["michael@botanix.example"],
+        "body": "The basil arrived this morning, a day after we needed it. We ran the batch without it. A delivery the morning after production costs us real money."
+      }
+    ]
+  },
+  {
+    "thread_id": "THR-018",
+    "subject": "No sage available",
+    "messages": [
+      {
+        "message_id": "MSG-030",
+        "in_reply_to": null,
+        "sent_at": "2020-01-27T11:23:00+01:00",
+        "sender": "ada@cairnstudio.example",
+        "to": ["anna@botanix.example"],
+        "body": "I'm unhappy that common sage is out of stock yet again. I tried both pack sizes before writing. Can you tell me when we can actually place an order?"
+      }
+    ]
+  },
+  {
+    "thread_id": "THR-019",
+    "subject": "January blending room delivery",
+    "messages": [
+      {
+        "message_id": "MSG-031",
+        "in_reply_to": null,
+        "sent_at": "2020-01-28T09:10:00+01:00",
+        "sender": "gerald@botanix.example",
+        "to": ["ellis@buyfon.example"],
+        "body": "Ellis, today's cut is on its way. The delivery note is for your standing order of 4 kg of fresh lemon balm every month. Would you confirm the weight when it gets there?"
+      },
+      {
+        "message_id": "MSG-032",
+        "in_reply_to": "MSG-031",
+        "sent_at": "2020-01-28T12:25:00+01:00",
+        "sender": "ellis@buyfon.example",
+        "to": ["gerald@botanix.example"],
+        "body": "Received and weighed. The full 4 kg is here. Please keep the same quantity for February."
+      }
+    ]
+  },
+  {
+    "thread_id": "THR-020",
+    "subject": "Crushed outer cartons",
+    "messages": [
+      {
+        "message_id": "MSG-033",
+        "in_reply_to": null,
+        "sent_at": "2020-01-29T14:30:00+01:00",
+        "sender": "remy@ochreleaf.example",
+        "to": ["michael@botanix.example"],
+        "body": "Michael, both cartons collapsed under the strapping. We had to repack the bags before they could go on our shelves. Please change the packaging before the next consignment."
+      }
+    ]
+  },
+  {
+    "thread_id": "THR-021",
+    "subject": "Wednesday delivery slot",
+    "messages": [
+      {
+        "message_id": "MSG-034",
+        "in_reply_to": null,
+        "sent_at": "2020-01-31T08:37:00+01:00",
+        "sender": "sara@flintlane.example",
+        "to": ["anna@botanix.example"],
+        "body": "I booked our receiving crew for Wednesday and the delivery didn't arrive until today, Friday. Paying for a second shift was a real nuisance. I'd like an explanation."
+      }
+    ]
+  },
+  {
+    "thread_id": "THR-022",
+    "subject": "February seed call-off",
+    "messages": [
+      {
+        "message_id": "MSG-035",
+        "in_reply_to": null,
+        "sent_at": "2020-02-03T08:05:00+01:00",
+        "sender": "michael@botanix.example",
+        "to": ["liv@selssen.example"],
+        "body": "Morning Liv, can you send over the slip number for February's lemon balm seeds? I'm closing the goods-in sheet."
+      },
+      {
+        "message_id": "MSG-036",
+        "in_reply_to": "MSG-035",
+        "sent_at": "2020-02-03T11:15:00+01:00",
+        "sender": "liv@selssen.example",
+        "to": ["michael@botanix.example"],
+        "body": "S-127. Your team signed for 600 lemon balm seeds at 09:40 this morning."
+      }
+    ]
+  },
+  {
+    "thread_id": "THR-023",
+    "subject": "Still waiting for a reply",
+    "messages": [
+      {
+        "message_id": "MSG-037",
+        "in_reply_to": null,
+        "sent_at": "2020-02-03T11:44:00+01:00",
+        "sender": "ari@fenlight.example",
+        "to": ["michael@botanix.example"],
+        "body": "Michael, I wrote twice last week asking for the product sheet. Nobody has answered either message. I shouldn't have to chase for a basic reply."
+      }
+    ]
+  },
+  {
+    "thread_id": "THR-024",
+    "subject": "No lemon balm to order",
+    "messages": [
+      {
+        "message_id": "MSG-038",
+        "in_reply_to": null,
+        "sent_at": "2020-02-05T14:51:00+01:00",
+        "sender": "joan@hazelcourt.example",
+        "to": ["anna@botanix.example"],
+        "body": "Anna, we had to drop the lemon balm from our new blend because you had no stock to sell us. That's a disappointing way to find out we can't run the recipe."
+      }
+    ]
+  },
+  {
+    "thread_id": "THR-025",
+    "subject": "Arrival after our trial",
+    "messages": [
+      {
+        "message_id": "MSG-039",
+        "in_reply_to": null,
+        "sent_at": "2020-02-07T16:58:00+01:00",
+        "sender": "luis@redbridgebotanicals.example",
+        "to": ["michael@botanix.example"],
+        "body": "The chamomile reached us at half past three, after the trial team had packed up. We'd agreed a morning delivery. I'm frustrated that we lost that session."
+      }
+    ]
+  },
+  {
+    "thread_id": "THR-026",
+    "subject": "Two different cuts",
+    "messages": [
+      {
+        "message_id": "MSG-040",
+        "in_reply_to": null,
+        "sent_at": "2020-02-10T11:05:00+01:00",
+        "sender": "mira@ashfern.example",
+        "to": ["anna@botanix.example"],
+        "body": "Anna, the chopped peppermint in the new lot is much coarser than the sample we approved. My team has had to sieve the whole lot. Can you put this right?"
+      }
+    ]
+  },
+  {
+    "thread_id": "THR-027",
+    "subject": "No holy basil for reorder",
+    "messages": [
+      {
+        "message_id": "MSG-041",
+        "in_reply_to": null,
+        "sent_at": "2020-02-12T14:12:00+01:00",
+        "sender": "ruth@birchloom.example",
+        "to": ["michael@botanix.example"],
+        "body": "We wanted to repeat our holy basil order today and were told the shelves are empty. This keeps interrupting our buying schedule. Please tell me when stock is back."
+      }
+    ]
+  },
+  {
+    "thread_id": "THR-028",
+    "subject": "Van missed the booking",
+    "messages": [
+      {
+        "message_id": "MSG-042",
+        "in_reply_to": null,
+        "sent_at": "2020-02-14T16:19:00+01:00",
+        "sender": "ben@claybrook.example",
+        "to": ["anna@botanix.example"],
+        "body": "Anna, your van missed the unloading slot we booked for the calendula and didn't get here until the afternoon. I'm unhappy about having to pay for a second dock slot."
+      }
+    ]
+  },
+  {
+    "thread_id": "THR-029",
+    "subject": "Lids came loose",
+    "messages": [
+      {
+        "message_id": "MSG-043",
+        "in_reply_to": null,
+        "sent_at": "2020-02-17T11:26:00+01:00",
+        "sender": "lia@indigofold.example",
+        "to": ["michael@botanix.example"],
+        "body": "Michael, two tubs opened inside the carton on the journey here. The lids need securing properly. We're asking for a credit for the contents that spilled."
+      }
+    ]
+  },
+  {
+    "thread_id": "THR-030",
+    "subject": "Nothing left to reserve",
+    "messages": [
+      {
+        "message_id": "MSG-044",
+        "in_reply_to": null,
+        "sent_at": "2020-02-19T14:33:00+01:00",
+        "sender": "nasim@roanwren.example",
+        "to": ["anna@botanix.example"],
+        "body": "Anna, I called to reserve German chamomile and was told you had no stock at all. It's frustrating to start another buying round empty-handed."
+      }
+    ]
+  },
+  {
+    "thread_id": "THR-031",
+    "subject": "Batch slot lost",
+    "messages": [
+      {
+        "message_id": "MSG-045",
+        "in_reply_to": null,
+        "sent_at": "2020-02-21T08:40:00+01:00",
+        "sender": "aude@brookspire.example",
+        "to": ["michael@botanix.example"],
+        "body": "We agreed on Thursday afternoon for the holy basil. It arrived on Friday after our mixer was booked to someone else. I'm asking you to look into this delay."
+      }
+    ]
+  },
+  {
+    "thread_id": "THR-032",
+    "subject": "Freight charged twice",
+    "messages": [
+      {
+        "message_id": "MSG-046",
+        "in_reply_to": null,
+        "sent_at": "2020-02-24T11:47:00+01:00",
+        "sender": "sam@maplequill.example",
+        "to": ["anna@botanix.example"],
+        "body": "Anna, the same freight charge appears twice on our invoice. We're unhappy about the overcharge and will hold payment until you correct it."
+      }
+    ]
+  },
+  {
+    "thread_id": "THR-033",
+    "subject": "February blending room delivery",
+    "messages": [
+      {
+        "message_id": "MSG-047",
+        "in_reply_to": null,
+        "sent_at": "2020-02-26T09:10:00+01:00",
+        "sender": "gerald@botanix.example",
+        "to": ["ellis@buyfon.example"],
+        "body": "Ellis, your usual 4 kg of fresh lemon balm left on the first round today. It should reach the blending room before lunch."
+      },
+      {
+        "message_id": "MSG-048",
+        "in_reply_to": "MSG-047",
+        "sent_at": "2020-02-26T12:25:00+01:00",
+        "sender": "ellis@buyfon.example",
+        "to": ["gerald@botanix.example"],
+        "body": "It did. I've signed off February's 4 kg. Same delivery point next month, please."
+      }
+    ]
+  },
+  {
+    "thread_id": "THR-034",
+    "subject": "Loose tape on the peppermint box",
+    "messages": [
+      {
+        "message_id": "MSG-049",
+        "in_reply_to": null,
+        "sent_at": "2020-02-26T14:54:00+01:00",
+        "sender": "lev@thistledownworks.example",
+        "to": ["michael@botanix.example"],
+        "body": "Michael, the bottom seam of the peppermint box gave way when we lifted it off the pallet. The inner bags are fine, but having to catch them on the loading bay floor is unacceptable. Please use stronger tape on the next box."
+      }
+    ]
+  },
+  {
+    "thread_id": "THR-035",
+    "subject": "Late afternoon drop",
+    "messages": [
+      {
+        "message_id": "MSG-050",
+        "in_reply_to": null,
+        "sent_at": "2020-02-28T17:01:00+01:00",
+        "sender": "ava@fernwharf.example",
+        "to": ["anna@botanix.example"],
+        "body": "Anna, I arranged for the team to be in at eight for the lemon balm. It arrived at four. An entire shift waiting for an agreed morning delivery is unacceptable."
+      }
+    ]
+  },
+  {
+    "thread_id": "THR-036",
+    "subject": "March seed call-off",
+    "messages": [
+      {
+        "message_id": "MSG-051",
+        "in_reply_to": null,
+        "sent_at": "2020-03-02T08:05:00+01:00",
+        "sender": "michael@botanix.example",
+        "to": ["liv@selssen.example"],
+        "body": "Liv, did the March lemon balm envelope go on today's van? I'll keep the intake desk open if the driver is still out."
+      },
+      {
+        "message_id": "MSG-052",
+        "in_reply_to": "MSG-051",
+        "sent_at": "2020-03-02T11:15:00+01:00",
+        "sender": "liv@selssen.example",
+        "to": ["michael@botanix.example"],
+        "body": "It's there already. I have the signed delivery slip S-154 for all 600 lemon balm seeds. You can close up."
+      }
+    ]
+  },
+  {
+    "thread_id": "THR-037",
+    "subject": "Uneven calendula colour",
+    "messages": [
+      {
+        "message_id": "MSG-053",
+        "in_reply_to": null,
+        "sent_at": "2020-03-03T11:08:00+01:00",
+        "sender": "clem@millstoneatelier.example",
+        "to": ["michael@botanix.example"],
+        "body": "The colour of the calendula varies so much between these two bags that we can't get the batches to match. I'm disappointed with the consistency and would like you to review the lot."
+      }
+    ]
+  },
+  {
+    "thread_id": "THR-038",
+    "subject": "Delivery after the event",
+    "messages": [
+      {
+        "message_id": "MSG-054",
+        "in_reply_to": null,
+        "sent_at": "2020-03-06T14:15:00+01:00",
+        "sender": "ella@stonewing.example",
+        "to": ["anna@botanix.example"],
+        "body": "Anna, our sample session ended at noon. The herbs you promised for setup got here at two. We're frustrated that we couldn't show them to the buyers."
+      }
+    ]
+  },
+  {
+    "thread_id": "THR-039",
+    "subject": "Still no answer to my email",
+    "messages": [
+      {
+        "message_id": "MSG-055",
+        "in_reply_to": null,
+        "sent_at": "2020-03-11T08:22:00+01:00",
+        "sender": "ravi@reedwick.example",
+        "to": ["michael@botanix.example"],
+        "body": "Michael, it has been a week since I asked for your pack sizes. The lack of a reply is holding up our review. Please have someone answer the original email today."
+      }
+    ]
+  },
+  {
+    "thread_id": "THR-040",
+    "subject": "Peppermint fell off the order",
+    "messages": [
+      {
+        "message_id": "MSG-056",
+        "in_reply_to": null,
+        "sent_at": "2020-03-19T11:29:00+01:00",
+        "sender": "rosa@greenflint.example",
+        "to": ["anna@botanix.example"],
+        "body": "Anna, your team declined our whole peppermint line because there wasn't any left to sell. This is the third time we've had to change our purchasing plans for lack of stock."
+      }
+    ]
+  },
+  {
+    "thread_id": "THR-041",
+    "subject": "March blending room delivery",
+    "messages": [
+      {
+        "message_id": "MSG-057",
+        "in_reply_to": null,
+        "sent_at": "2020-03-26T09:10:00+01:00",
+        "sender": "gerald@botanix.example",
+        "to": ["ellis@buyfon.example"],
+        "body": "We've handed over the March delivery at your blending room. My invoice shows 4 kg of fresh lemon balm. Does that match your intake sheet?"
+      },
+      {
+        "message_id": "MSG-058",
+        "in_reply_to": "MSG-057",
+        "sent_at": "2020-03-26T12:25:00+01:00",
+        "sender": "ellis@buyfon.example",
+        "to": ["gerald@botanix.example"],
+        "body": "Yes, 4 kg received. Please carry on with the standing monthly order."
+      }
+    ]
+  },
+  {
+    "thread_id": "THR-042",
+    "subject": "Delivery missed our cutoff",
+    "messages": [
+      {
+        "message_id": "MSG-059",
+        "in_reply_to": null,
+        "sent_at": "2020-03-27T14:36:00+01:00",
+        "sender": "mina@quietorchard.example",
+        "to": ["michael@botanix.example"],
+        "body": "Michael, our receiving desk closed at noon as agreed and your driver came at two. I'm frustrated that we now have to arrange another intake because the delivery was late."
+      }
+    ]
+  },
+  {
+    "thread_id": "THR-043",
+    "subject": "Shannel trial quantity",
+    "messages": [
+      {
+        "message_id": "MSG-060",
+        "in_reply_to": null,
+        "sent_at": "2020-03-30T09:05:00+02:00",
+        "sender": "ginna@botanix.example",
+        "to": ["adam@botanix.example"],
+        "body": "Adam, before my call with Shannel, can you find out when their Centella will be ready? They'd ideally like 5 kg for the trial. Thanks,\nGinna\nCEO, Botanix"
+      },
+      {
+        "message_id": "MSG-061",
+        "in_reply_to": "MSG-060",
+        "sent_at": "2020-03-30T09:19:00+02:00",
+        "sender": "adam@botanix.example",
+        "to": ["ginna@botanix.example"],
+        "body": "I'll check with Steph. He's running the Centella project for Shannel and has the latest bed schedule.\n\nAdam\nSecretary to Ginna | Botanix"
+      },
+      {
+        "message_id": "MSG-065",
+        "in_reply_to": "MSG-061",
+        "sent_at": "2020-04-02T10:12:00+02:00",
+        "sender": "adam@botanix.example",
+        "to": ["ginna@botanix.example"],
+        "body": "I heard back from Steph this morning. The Centella will be ready on 20 April. He's aiming for the full 5 kg. I'll put the date in your notes for Shannel."
+      }
+    ]
+  },
+  {
+    "thread_id": "THR-044",
+    "subject": "A second pair of hands after lunch?",
+    "messages": [
+      {
+        "message_id": "MSG-063",
+        "in_reply_to": null,
+        "sent_at": "2020-04-01T08:10:00+02:00",
+        "sender": "steph@botanix.example",
+        "to": [
+          "michael@botanix.example",
+          "anna@botanix.example",
+          "diego@botanix.example"
+        ],
+        "body": "Morning all, I'm on the Centella plants for Shannel today. Could someone give me a hand with the trimmings after lunch? I'll leave a second set of shears by the bed."
+      },
+      {
+        "message_id": "MSG-064",
+        "in_reply_to": "MSG-063",
+        "sent_at": "2020-04-01T08:34:00+02:00",
+        "sender": "diego@botanix.example",
+        "to": [
+          "steph@botanix.example",
+          "michael@botanix.example",
+          "anna@botanix.example"
+        ],
+        "body": "I can do it once I'm done with the basil. Leave the shears there and I'll come find you."
+      }
+    ]
+  },
+  {
+    "thread_id": "THR-045",
+    "subject": "Sage for Alder House",
+    "messages": [
+      {
+        "message_id": "MSG-066",
+        "in_reply_to": null,
+        "sent_at": "2020-03-30T09:05:00+02:00",
+        "sender": "anna@botanix.example",
+        "to": ["jo@alderhouse.example"],
+        "body": "Hi Jo, confirming we'll deliver the sage to Alder House tomorrow, Tuesday. You can leave the usual space for it in the fridge."
+      },
+      {
+        "message_id": "MSG-072",
+        "in_reply_to": "MSG-066",
+        "sent_at": "2020-04-01T10:20:00+02:00",
+        "sender": "jo@alderhouse.example",
+        "to": ["anna@botanix.example"],
+        "body": "Morning Anna, the sage just arrived here at Alder House. What happened yesterday?"
+      }
+    ]
+  },
+  {
+    "thread_id": "THR-046",
+    "subject": "Packing the Alder House sage",
+    "messages": [
+      {
+        "message_id": "MSG-067",
+        "in_reply_to": null,
+        "sent_at": "2020-03-30T10:15:00+02:00",
+        "sender": "anna@botanix.example",
+        "to": ["diego@botanix.example"],
+        "body": "Diego, could you get the Alder House sage ready for Tuesday pickup? The courier booking is PU-317. They’re expecting it that afternoon."
+      },
+      {
+        "message_id": "MSG-071",
+        "in_reply_to": "MSG-067",
+        "sent_at": "2020-03-31T15:10:00+02:00",
+        "sender": "diego@botanix.example",
+        "to": ["anna@botanix.example"],
+        "body": "I had the sage packed and on the loading bench by 1:30 this afternoon. Our board said the courier was coming at 3. The Alder House box is still here."
+      }
+    ]
+  },
+  {
+    "thread_id": "THR-047",
+    "subject": "Tuesday pickup at Botanix",
+    "messages": [
+      {
+        "message_id": "MSG-068",
+        "in_reply_to": null,
+        "sent_at": "2020-03-30T14:10:00+02:00",
+        "sender": "lee@courier.example",
+        "to": ["michael@botanix.example"],
+        "body": "Hi Michael, can we move Tuesday pickup at Botanix (booking PU-317) from 3 pm to noon this week? I need the van back at the depot earlier than usual."
+      },
+      {
+        "message_id": "MSG-069",
+        "in_reply_to": "MSG-068",
+        "sent_at": "2020-03-30T14:35:00+02:00",
+        "sender": "michael@botanix.example",
+        "to": ["lee@courier.example"],
+        "body": "Yes, noon works for Tuesday pickup. Thanks for letting me know."
+      },
+      {
+        "message_id": "MSG-070",
+        "in_reply_to": "MSG-069",
+        "sent_at": "2020-03-31T12:15:00+02:00",
+        "sender": "lee@courier.example",
+        "to": ["michael@botanix.example"],
+        "body": "Michael, our van left Botanix at noon today. We'll be back on Wednesday morning if there's anything else to collect."
+      }
+    ]
+  }
+]
