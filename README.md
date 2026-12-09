@@ -1,11 +1,17 @@
-# Agent: evaluate and improve
+## Quick Setup
 
-This project covers two tasks: comparing supplier prices per kilogram for plants that meet a buyer’s requirements, and checking the farm’s upcoming or overdue harvests.
+Botanix supplier exploration agent. Requires **Node.js 24+**.
 
-For sourcing, build the lowest-cost quote that fills the requested weight using the matching suppliers’ stock and volume discounts. Leave the offers page open for review and report the quantities and total. If the matching stock falls short, report the shortfall.
+From this directory, install once and run:
 
-From this directory, use Node.js 24 or newer. Run `npm run init-setup` once to configure ChatGPT or Azure, then run `npm run dev` to open the [supplier hub](http://127.0.0.1:4173) and start Eve.
+```sh
+npm run init-setup
+npm run dev
+```
 
-Run `npm run doctor` to check setup and browser availability. The harvest data and regeneration command are documented in [`data/README.md`](data/README.md).
+The default uses your **ChatGPT subscription**. In Eve, enter `/login` and select **ChatGPT Subscription**.
 
-The [harvest CSVs](data/README.md) use April 2, 2020 as their reference date. The supplier catalog uses the same plant names.
+## Troubleshooting
+
+- **Setup or browser issues:** run `npm run doctor`.
+- **Another subscription or API key:** ask your coding agent to adapt [model selection](model.mjs), [provider configuration](model-config.mjs), and [setup prompts](scripts/setup-prompt.mjs) for your provider. Connect its authentication and model; setting an API key alone does not switch the default.
