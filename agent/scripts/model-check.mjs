@@ -2,11 +2,12 @@ import { generateText, jsonSchema, ToolChoiceViolationError } from "ai";
 import { createModelSelection } from "../model.mjs";
 
 export async function checkModelAccess(config) {
-  if (config.provider !== "azure") {
+  if (config.provider === "chatgpt") {
     throw new Error(
-      "--check-model checks Azure OpenAI. For ChatGPT, sign in with /login in Eve and send a message.",
+      "--check-model checks Azure OpenAI or Gemini. For ChatGPT, sign in with /login in Eve and send a message.",
     );
   }
+  const name = config.provider === "gemini" ? "Gemini" : "Azure";
   let result;
   try {
     result = await generateText({
@@ -32,7 +33,7 @@ export async function checkModelAccess(config) {
   } catch (error) {
     if (ToolChoiceViolationError.isInstance(error)) {
       throw new Error(
-        "Azure responded without the requested tool call. Use a deployment that supports tool calling.",
+        `${name} responded without the requested tool call. Use a ${config.provider === "gemini" ? "model" : "deployment"} that supports tool calling.`,
       );
     }
     // Provider responses may contain credentials or endpoint details. Print only status.
@@ -40,14 +41,16 @@ export async function checkModelAccess(config) {
       ? ` (HTTP ${error.statusCode})`
       : "";
     const failure = new Error(
-      `Azure model check failed${status}. Check the key, endpoint, deployment, network access, and quota. The deployment must support tool calling with the selected AZURE_OPENAI_API (responses or chat).`,
+      config.provider === "gemini"
+        ? `Gemini model check failed${status}. Check the Google AI Studio key, GEMINI_MODEL, network access, and quota.`
+        : `Azure model check failed${status}. Check the key, endpoint, deployment, network access, and quota. The deployment must support tool calling with the selected AZURE_OPENAI_API (responses or chat).`,
     );
     failure.statusCode = Number.isInteger(error.statusCode) ? error.statusCode : undefined;
     throw failure;
   }
   if (!result.toolCalls.some((call) => call.toolName === "project_check")) {
     throw new Error(
-      "Azure responded without the requested tool call. Use a deployment that supports tool calling.",
+      `${name} responded without the requested tool call. Use a ${config.provider === "gemini" ? "model" : "deployment"} that supports tool calling.`,
     );
   }
 }

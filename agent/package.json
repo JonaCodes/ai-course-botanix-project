@@ -8,12 +8,15 @@
     "doctor": "node scripts/doctor.mjs",
     "build": "cd agents/botanix && eve build",
     "dev": "node scripts/dev.mjs",
+    "eval": "node scripts/eval.mjs",
+    "tokens": "node scripts/tokens.mjs",
     "test": "node --test scripts/test/*.test.mjs supplier-site/test/*.test.mjs",
     "typecheck": "tsc"
   },
   "dependencies": {
     "@agent-browser/eve": "0.41.0",
     "@ai-sdk/azure": "4.0.114",
+    "@ai-sdk/google": "4.0.139",
     "@puppeteer/browsers": "3.2.6",
     "agent-browser": "0.41.0",
     "ai": "7.0.148",

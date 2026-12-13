@@ -385,3 +385,21 @@ test("fresh Azure setup defaults to responses without a protocol question", asyn
   });
   assert.equal(config.api, "responses");
 });
+
+test("Gemini setup asks for a hidden key and model, then saves them", async (t) => {
+  const root = await fixture(t, {});
+  const prompts = [];
+  const config = await configureSetup({
+    root,
+    environment: {},
+    ask: answers(["gemini", "fake-only-gemini-key", ""], prompts),
+    log: () => {},
+  });
+  assert.equal(config.provider, "gemini");
+  assert.equal(config.model, "gemini-flash-latest");
+  assert.equal(prompts.length, 3);
+  assert.equal(prompts[1].secret, true);
+  const saved = await readSavedSettings(root);
+  assert.equal(saved.GOOGLE_GENERATIVE_AI_API_KEY, "fake-only-gemini-key");
+  assert.equal(saved.GEMINI_MODEL, "gemini-flash-latest");
+});

@@ -2,7 +2,11 @@ import { createInterface } from "node:readline/promises";
 import { emitKeypressEvents } from "node:readline";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { readModelConfig, validateAzureSetting } from "../model-config.mjs";
+import {
+  DEFAULT_GEMINI_MODEL,
+  readModelConfig,
+  validateAzureSetting,
+} from "../model-config.mjs";
 import {
   loadLocalEnvironment,
   saveSettings,
@@ -24,11 +28,28 @@ export async function configureSetup({
       await readFile(resolve(root, "project-defaults.json"), "utf8"),
     );
     const current = effective.PROJECT_PROVIDER || "chatgpt";
-    const provider = await choose(ask, "Provider (chatgpt / azure)", current, [
-      "chatgpt",
-      "azure",
-    ]);
+    const provider = await choose(
+      ask,
+      "Provider (chatgpt / azure / gemini)",
+      current,
+      ["chatgpt", "azure", "gemini"],
+    );
     const settings = { PROJECT_PROVIDER: provider };
+    if (provider === "gemini") {
+      const existingKey = effective.GOOGLE_GENERATIVE_AI_API_KEY;
+      settings.GOOGLE_GENERATIVE_AI_API_KEY = await required(
+        ask,
+        existingKey
+          ? "Google AI Studio API key (hidden; Enter keeps saved key)"
+          : "Google AI Studio API key (hidden)",
+        existingKey,
+        true,
+      );
+      const currentModel = effective.GEMINI_MODEL || DEFAULT_GEMINI_MODEL;
+      settings.GEMINI_MODEL =
+        (await ask("Gemini model", { fallback: currentModel })).trim() ||
+        currentModel;
+    }
     if (provider === "azure") {
       const configured = hasAzureSettings({
         ...effective,
