@@ -8,8 +8,14 @@ import { createPrompt } from "./setup-prompt.mjs";
 export async function verifySetupModel(config, {
   root = settingsRoot, environment = process.env, check, ask, log = console.log,
 } = {}) {
-  if (config.provider !== "azure") return config;
+  if (config.provider === "chatgpt") return config;
   check ??= (await import("./model-check.mjs")).checkModelAccess;
+  if (config.provider === "gemini") {
+    log("Checking Gemini key, model access, and tool calling (one model request)...");
+    await check(config);
+    log("Gemini key, model access, and tool calling verified.");
+    return config;
+  }
   log("Checking Azure authentication, deployment access, and tool calling (one model request)...");
   try {
     await check(config);

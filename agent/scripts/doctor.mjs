@@ -19,7 +19,7 @@ await reportFailure(async () => {
     const { checkModelAccess } = await import("./model-check.mjs");
     await checkModelAccess(modelConfig);
     console.log(
-      "Azure authentication, deployment access, and tool calling verified.",
+      `${modelConfig.provider === "gemini" ? "Gemini" : "Azure"} authentication, model access, and tool calling verified.`,
     );
   }
   console.log(
