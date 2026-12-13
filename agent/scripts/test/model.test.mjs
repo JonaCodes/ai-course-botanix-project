@@ -43,7 +43,7 @@ test("Azure reports all missing settings without exposing credentials", () => {
   );
   assert.throws(
     () => readModelConfig({ PROJECT_PROVIDER: "unknown" }),
-    /chatgpt or azure/,
+    /chatgpt, azure, or gemini/,
   );
   assert.throws(
     () => readModelConfig({ ...azureEnvironment, AZURE_OPENAI_API: "unknown" }),
@@ -292,6 +292,50 @@ test("Azure network errors are sanitized without retries", async (t) => {
     checkModelAccess(readModelConfig(azureEnvironment)),
     (error) => {
       assert.match(error.message, /network access/);
+      assert.doesNotMatch(error.message, /test-only-secret/);
+      return true;
+    },
+  );
+  assert.equal(calls, 1);
+});
+
+test("Gemini config requires a key and defaults the model", () => {
+  assert.throws(
+    () => readModelConfig({ PROJECT_PROVIDER: "gemini" }),
+    /GOOGLE_GENERATIVE_AI_API_KEY/,
+  );
+  const config = readModelConfig({
+    PROJECT_PROVIDER: "gemini",
+    GOOGLE_GENERATIVE_AI_API_KEY: "test-only-secret",
+  });
+  assert.equal(config.model, "gemini-flash-latest");
+  assert.equal(
+    readModelConfig({
+      PROJECT_PROVIDER: "gemini",
+      GOOGLE_GENERATIVE_AI_API_KEY: "test-only-secret",
+      GEMINI_MODEL: "gemini-pro-latest",
+    }).model,
+    "gemini-pro-latest",
+  );
+});
+
+test("Gemini check sends one tool-calling request and hides the key on failure", async (t) => {
+  let calls = 0;
+  t.mock.method(globalThis, "fetch", async (url, init) => {
+    calls++;
+    assert.match(String(url), /generativelanguage\.googleapis\.com.*gemini-flash-latest/);
+    assert.equal(new Headers(init.headers).get("x-goog-api-key"), "test-only-secret");
+    return Response.json({ error: { message: "test-only-secret" } }, { status: 400 });
+  });
+  await assert.rejects(
+    checkModelAccess(
+      readModelConfig({
+        PROJECT_PROVIDER: "gemini",
+        GOOGLE_GENERATIVE_AI_API_KEY: "test-only-secret",
+      }),
+    ),
+    (error) => {
+      assert.match(error.message, /Gemini model check failed \(HTTP 400\)/);
       assert.doesNotMatch(error.message, /test-only-secret/);
       return true;
     },

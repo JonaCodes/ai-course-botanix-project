@@ -1,16 +1,35 @@
 /**
  * @typedef {{ provider: "chatgpt" } | {
+ *   provider: "gemini", model: string, apiKey: string, contextWindow: number
+ * } | {
  *   provider: "azure", baseURL: string, deployment: string, apiKey: string,
  *   api: "responses" | "chat", contextWindow: number
  * }} ModelConfig
  */
 
+export const DEFAULT_GEMINI_MODEL = "gemini-flash-latest";
+const GEMINI_CONTEXT_WINDOW = 1_048_576;
+
 /** @param {NodeJS.ProcessEnv} [environment] @returns {ModelConfig} */
 export function readModelConfig(environment = process.env) {
   const provider = environment.PROJECT_PROVIDER?.trim() || "chatgpt";
   if (provider === "chatgpt") return { provider };
+  if (provider === "gemini") {
+    const apiKey = environment.GOOGLE_GENERATIVE_AI_API_KEY?.trim();
+    if (!apiKey) {
+      throw new Error(
+        "Gemini configuration is incomplete. Set GOOGLE_GENERATIVE_AI_API_KEY by running npm run init-setup.",
+      );
+    }
+    return {
+      provider,
+      model: environment.GEMINI_MODEL?.trim() || DEFAULT_GEMINI_MODEL,
+      apiKey,
+      contextWindow: GEMINI_CONTEXT_WINDOW,
+    };
+  }
   if (provider !== "azure") {
-    throw new Error("Set PROJECT_PROVIDER to chatgpt or azure.");
+    throw new Error("Set PROJECT_PROVIDER to chatgpt, azure, or gemini.");
   }
 
   const required = [
@@ -105,6 +124,10 @@ export function printModelGuidance(config) {
       "Model: ChatGPT subscription. In Eve, run /login and choose ChatGPT Subscription.",
     );
     console.log("To change provider, rerun npm run init-setup.");
+  } else if (config.provider === "gemini") {
+    console.log(
+      `Model: Gemini (${config.model}) via Google AI Studio key. Local configuration is complete.`,
+    );
   } else {
     console.log(
       `Model: Azure OpenAI (${config.api} API). Local configuration is complete.`,

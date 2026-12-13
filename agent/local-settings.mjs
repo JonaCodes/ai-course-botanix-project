@@ -11,6 +11,8 @@ export const managedKeys = [
   "AZURE_OPENAI_CONTEXT_WINDOW",
   "AZURE_OPENAI_API",
   "AZURE_API_KEY",
+  "GOOGLE_GENERATIVE_AI_API_KEY",
+  "GEMINI_MODEL",
 ];
 const envFiles = [
   ".env",
