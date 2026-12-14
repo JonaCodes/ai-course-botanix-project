@@ -6,21 +6,24 @@ The sample proof case is 2 kg of dry centella from France: $23.85, Juniper & Row
 
 ## Overview
 
-The agent answers a supplier question by reading a database, not by clicking the catalog. Three modules: the crawler fills Postgres, text-to-SQL selects the eligible offers and the requested grams, and the calculator returns the cheapest split with line items.
+The user question is translated into a catalog URI with query params, for example `/botanicals/centella?form=Dry&origin=France`. The crawler fetches that filtered page and stores the offers. The requested grams go to the calculator. Text-to-SQL reads the stored offers and does not price the order.
 
 ```mermaid
 flowchart LR
-  site[Catalog page]
+  question[User question]
+  uri["Catalog URI with query params"]
   crawler[Dynamic crawler]
   db[Postgres]
   sql[Text to SQL]
   calc[Calculator]
-  question[User question]
   answer[Line items and total]
 
-  site --> crawler --> db
+  question -->|"plant, form, origin"| uri
+  uri --> crawler --> db
   question --> sql
-  db --> sql --> calc --> answer
+  db --> sql --> calc
+  question -->|"grams"| calc
+  calc --> answer
 ```
 
 ## Crawler
