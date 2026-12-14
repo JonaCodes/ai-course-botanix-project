@@ -1,28 +1,55 @@
 # Supplier quote plan (learner approach)
 
-Work is on branch `dev-tal-shnitzer`, created from `main`. Task 2 stays untouched.
-
-The agent answers a supplier question by reading a database, not by clicking the catalog. Three modules:
-
-```mermaid
-flowchart LR
-  site[FieldAndPetal]
-  crawler[PythonCrawler]
-  db[Postgres]
-  sql[TextToSql]
-  calc[Calculator]
-  site --> crawler --> db
-  question[UserQuestion] --> sql
-  db --> sql
-  sql --> calc
-  calc --> answer[LineItemsAndTotal]
-```
+This is the task 1 architecture. Task 2 stays untouched. Work is on branch `dev-tal-shnitzer`, created from `main`.
 
 The sample proof case is 2 kg of dry centella from France: $23.85, Juniper & Row 1.5 kg at $14.25 plus Stone Mill Botanicals 500 g at $9.60.
 
-## Module 1 — Dynamic crawler into Postgres
+## Overview
 
-A Python scraper tool fetches the catalog over HTTP. It loads every offer into Postgres. The model is not on the normal crawl. It runs only when the saved field map no longer matches the page.
+The agent answers a supplier question by reading a database, not by clicking the catalog. Three modules: the crawler fills Postgres, text-to-SQL selects the eligible offers and the requested grams, and the calculator returns the cheapest split with line items.
+
+```mermaid
+flowchart LR
+  site[Catalog page]
+  crawler[Dynamic crawler]
+  db[Postgres]
+  sql[Text to SQL]
+  calc[Calculator]
+  question[User question]
+  answer[Line items and total]
+
+  site --> crawler --> db
+  question --> sql
+  db --> sql --> calc --> answer
+```
+
+## Crawler
+
+The crawler is the zoom-in of the first box. A Python tool fetches the catalog and copies the field text into Postgres. The model runs only when the saved field map no longer returns a complete offer list, and it returns locations, not numbers.
+
+```mermaid
+flowchart TD
+  site[Catalog page]
+  fetch[Python fetch]
+  savedMap[Saved field map]
+  toolRead[Tool copies field text]
+  complete{Complete offer list?}
+  db[Postgres]
+  model[Model returns locations only]
+  toolCopy[Tool copies text at those locations]
+  valid{Text is on the page and in the same offer block?}
+  saveMap[Save the new field map]
+  unchanged[Leave Postgres unchanged]
+  noQuote[Agent says it cannot quote]
+
+  site --> fetch --> toolRead
+  savedMap --> toolRead
+  toolRead --> complete
+  complete -->|yes| db
+  complete -->|no| model --> toolCopy --> valid
+  valid -->|yes| saveMap --> db
+  valid -->|no| unchanged --> noQuote
+```
 
 Each row holds supplier, plant, form, origin, pack size, price of that pack, stock, the offer page path, and a per-offer discount policy: step grams, percent per extra step, cap percent, and whether the discount applies to the whole line. On this catalog every row starts with the same policy numbers, because the plant page states one rule. The tool copies those numbers from the page text. The model does not type them.
 
