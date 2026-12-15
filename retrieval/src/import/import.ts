@@ -1,5 +1,5 @@
 import type { Driver } from 'neo4j-driver';
-import { buildImportPlan, type ImportPlan } from './plan.js';
+import { buildImportPlan, type ImportPlan, type PlannedMessage } from './plan.js';
 import { applyConstraints, writeReplies, writeThread, COUNT_QUERIES } from './graph.js';
 
 export interface GraphCounts {
@@ -14,16 +14,24 @@ export interface ImportResult {
   graph: GraphCounts;
 }
 
-/** Imports the dataset. Safe to run repeatedly: every write is a MERGE. */
+/**
+ * Imports the dataset. Safe to run repeatedly: every write is a MERGE.
+ * Counts are read back for the whole `database`, so use a database that holds only this dataset.
+ */
 export async function importDataset(driver: Driver, database: string, raw: unknown): Promise<ImportResult> {
   const plan = buildImportPlan(raw);
   const session = driver.session({ database });
   try {
     await session.executeWrite((tx) => applyConstraints(tx));
 
+    const messagesByThread = new Map<string, PlannedMessage[]>();
+    for (const message of plan.messages) {
+      const list = messagesByThread.get(message.threadId) ?? [];
+      list.push(message);
+      messagesByThread.set(message.threadId, list);
+    }
     for (const thread of plan.threads) {
-      const messages = plan.messages.filter((m) => m.threadId === thread.id);
-      await session.executeWrite((tx) => writeThread(tx, thread, messages));
+      await session.executeWrite((tx) => writeThread(tx, thread, messagesByThread.get(thread.id) ?? []));
     }
 
     await session.executeWrite((tx) => writeReplies(tx, plan));

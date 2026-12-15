@@ -43,6 +43,27 @@ export interface ImportPlan {
 
 export class ConflictError extends Error {}
 
+function sameMessage(a: EmailMessage, b: EmailMessage): boolean {
+  return (
+    a.message_id === b.message_id &&
+    a.in_reply_to === b.in_reply_to &&
+    a.sent_at === b.sent_at &&
+    a.sender === b.sender &&
+    a.body === b.body &&
+    a.to.length === b.to.length &&
+    a.to.every((addr, i) => addr === b.to[i])
+  );
+}
+
+function sameThread(a: EmailThread, b: EmailThread): boolean {
+  return (
+    a.thread_id === b.thread_id &&
+    a.subject === b.subject &&
+    a.messages.length === b.messages.length &&
+    a.messages.every((m, i) => sameMessage(m, b.messages[i]))
+  );
+}
+
 /**
  * Validates the raw dataset and builds the import plan without touching Neo4j.
  * Counts are computed from the parsed JSON so the graph can be checked against them.
@@ -58,7 +79,7 @@ export function buildImportPlan(raw: unknown): ImportPlan {
   for (const thread of dataset) {
     const existing = threadsById.get(thread.thread_id);
     if (existing) {
-      if (JSON.stringify(existing) !== JSON.stringify(thread)) {
+      if (!sameThread(existing, thread)) {
         throw new ConflictError(`conflicting duplicate thread ID ${thread.thread_id}`);
       }
       continue; // identical duplicate, imported once
@@ -69,7 +90,7 @@ export function buildImportPlan(raw: unknown): ImportPlan {
     for (const message of thread.messages) {
       const seen = messagesById.get(message.message_id);
       if (seen) {
-        if (JSON.stringify(seen.message) !== JSON.stringify(message) || seen.threadId !== thread.thread_id) {
+        if (!sameMessage(seen.message, message) || seen.threadId !== thread.thread_id) {
           throw new ConflictError(`conflicting duplicate message ID ${message.message_id}`);
         }
         continue;
