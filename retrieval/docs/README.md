@@ -36,6 +36,8 @@ Suggested split for three people: A = 01 + 03, B = 02 + 04, C = 05 + 06. For fou
 
 ## Scope and stack
 
+Keep plant identity (common/scientific names and reviewed provenance) separate from product forms; use the shared resolution rules. Retrieval limits, typed investigation traces and evaluation budgets are defined in [00](00-contracts.md).
+
 Node.js + TypeScript, official neo4j-driver, Neo4j Community in Docker, Zod, Fastify, React/Vite, Vitest. Use one configurable LLM and embedding provider (agree as a team), native Neo4j vector search or exact cosine over 56 vectors if simpler. Pin compatible versions at setup. No agent framework, queues, separate vector DB, auth, cloud deployment, or email provider integration. Cytoscape.js is optional; a simple graph/path view is sufficient.
 
 ## Learning rule for all packages
