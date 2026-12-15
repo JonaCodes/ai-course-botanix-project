@@ -1,13 +1,14 @@
 import { defineTool } from "eve/tools";
 import { z } from "zod";
 import { DEFAULT_PURCHASE_STEP_GRAMS } from "../consts.ts";
-import { fetchPlantOffers, searchPlants, toPriceOffers } from "../lib/catalog.ts";
+import type { CatalogOffer, CatalogPlant } from "../interfaces.ts";
+import { CatalogReadError, fetchPlantOffers, searchPlants, toPriceOffers } from "../lib/catalog.ts";
 import { calculateCheapestPurchase } from "../lib/price-calculator.ts";
 
 /*
- * STUB tool for teammates. The flow is written; the catalog reading in lib/catalog.ts is not.
  * The input uses zod because the model needs a JSON schema to call a tool. The price
  * calculator itself takes plain TypeScript interfaces (see lib/price-calculator.ts).
+ * CatalogReadError means the page could not be quoted. The calculator is not called.
  */
 export default defineTool({
   description:
@@ -21,15 +22,25 @@ export default defineTool({
       .describe(`Purchase step in grams. Omit for ${DEFAULT_PURCHASE_STEP_GRAMS} g.`),
   }),
   async execute({ plant, requestedGrams, form, origin, stepGrams }) {
-    // 1. Find the plant. TODO (teammates): decide what to do when the search finds several plants.
-    const plants = await searchPlants(plant);
+    let plants: CatalogPlant[];
+    try {
+      plants = await searchPlants(plant);
+    } catch (error) {
+      if (error instanceof CatalogReadError) return { found: false, reason: error.message };
+      throw error;
+    }
     if (plants.length === 0) return { found: false, reason: `No plant matches "${plant}".` };
     if (plants.length > 1) {
       return { found: false, reason: "Several plants match. Ask the user which one.", plants };
     }
 
-    // 2. Read its offers for the requested form and origin.
-    const catalogOffers = await fetchPlantOffers(plants[0].id, { form, origin });
+    let catalogOffers: CatalogOffer[];
+    try {
+      catalogOffers = await fetchPlantOffers(plants[0].id, { form, origin });
+    } catch (error) {
+      if (error instanceof CatalogReadError) return { found: false, reason: error.message, plant: plants[0] };
+      throw error;
+    }
     if (catalogOffers.length === 0) {
       return { found: false, reason: "No offers match that form and origin.", plant: plants[0] };
     }

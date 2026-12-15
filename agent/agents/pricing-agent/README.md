@@ -4,7 +4,7 @@ Finds the cheapest way to buy an exact quantity of a plant from Field & Petal su
 
 The price calculator is a **library method, not an agent tool**. The agent's tool, `find_cheapest_offers`, reads the matching offers from the HTML catalog and calls `calculateCheapestPurchase` with them. The model should never do price arithmetic itself: it gets the calculator's result from that tool and reports it.
 
-The tool's flow is written, but the catalog reading is a stub for teammates to fill in. See [For teammates: what to implement](#for-teammates-what-to-implement).
+`find_cheapest_offers` reads the catalog HTML and calls `calculateCheapestPurchase`. The model reports that result and does not do the price arithmetic.
 
 ## Folder layout
 
@@ -12,8 +12,8 @@ The tool's flow is written, but the catalog reading is a stub for teammates to f
 | --- | --- |
 | `interfaces.ts` | All interfaces: `Offer`, `PriceRequest`, `PurchaseLine`, `PriceResult`, `CatalogPlant`, `OfferFilters`, `CatalogOffer` |
 | `lib/price-calculator.ts` | `calculateCheapestPurchase`, `discountPercent` and `lineCents` |
-| `lib/catalog.ts` | Catalog reading: `searchPlants` and `fetchPlantOffers` (**stubs**), `toPriceOffers` and `catalogUrl` (done) |
-| `tools/find_cheapest_offers.ts` | The agent's tool: search the plant, read its offers, call the calculator (**stub**: works once `lib/catalog.ts` is filled in) |
+| `lib/catalog.ts` | Catalog reading: `searchPlants`, `fetchPlantOffers`, `toPriceOffers`, and `catalogUrl` |
+| `tools/find_cheapest_offers.ts` | The agent's tool: search the plant, read its offers, call the calculator |
 | `consts.ts` | Constants: default purchase step, discount tier, discount cap, cents per dollar, catalog URL |
 | `test/price-calculator.test.ts` | Calculator tests, including the 2 kg dry centella case and a brute-force comparison |
 | `test/catalog.test.ts` | Catalog helper tests, and a placeholder test that the stubs throw |
@@ -73,9 +73,9 @@ Check `feasible` first.
 
 The method throws a `RangeError` or `Error` with a clear message when the input is invalid: a gram amount that isn't a whole number, `requestedGrams` not a multiple of `stepGrams`, no offers, a negative price, `perGrams` of 0 or a repeated supplier. Not having enough stock is not an error; it returns `feasible: false`.
 
-## For teammates: what to implement
+## Catalog reading
 
-Fill in the two stubs in `lib/catalog.ts`. Their return types (`CatalogPlant`, `CatalogOffer`) are in `interfaces.ts`. Each one throws `NotImplementedError` until it's written, so nothing returns fake data.
+`searchPlants` and `fetchPlantOffers` in `lib/catalog.ts` copy the catalog HTML. Their return types (`CatalogPlant`, `CatalogOffer`) are in `interfaces.ts`. A normal page uses the saved field map and calls no model. When that map no longer returns a complete offer list, Gemini is asked for locations, then the ChatGPT subscription model if Gemini errors. Neither model writes prices. A page that cannot be read throws `CatalogReadError`, and the tool does not call the calculator.
 
 1. **`searchPlants(query): Promise<CatalogPlant[]>`**
    Fetch `catalogUrl("/", { q: query })`. The search matches common and botanical names, so "centella" and "gotu kola" find the same plant. Return `{ id, name, botanical }` for each plant card; `id` is the part after `/botanicals/` in its link. Return `[]` when nothing matches.
@@ -88,11 +88,7 @@ Fill in the two stubs in `lib/catalog.ts`. Their return types (`CatalogPlant`, `
 
    Reading the `data-*` attributes is easier and safer than parsing "$10.00 / kg". Return `[]` when the page says "No matching offers.".
 
-Already done for you:
-- `toPriceOffers` converts `CatalogOffer[]` to the calculator's `Offer[]` (cents to dollars).
-- `tools/find_cheapest_offers.ts` chains search, offers and the calculator. Open questions are marked `TODO` there, for example what to do when the search finds several plants. The calculator rejects the same supplier twice, so decide what to do if one supplier has two matching offers.
-
-When the stubs work, replace the placeholder test in `test/catalog.test.ts` with real tests, for example against the running catalog.
+`toPriceOffers` converts `CatalogOffer[]` to the calculator's `Offer[]` (cents to dollars). `tools/find_cheapest_offers.ts` chains search, offers, and the calculator. Several matching plants are returned to the user instead of being priced. A repeated supplier throws `CatalogReadError` and is not priced.
 
 The catalog server must be running for the tool to work (`agent/supplier-site/server.mjs`, port 4173; the URL is `CATALOG_BASE_URL` in `consts.ts`).
 
