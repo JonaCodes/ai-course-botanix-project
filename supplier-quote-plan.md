@@ -98,8 +98,9 @@ flowchart LR
   end
 
   site[Catalog site]
+  ui[UI]
 
-  question --> url --> crawler --> calc
+  question --> url --> crawler --> calc --> ui
   question -->|"grams"| calc
   crawler <-->|"URL / HTML"| site
 

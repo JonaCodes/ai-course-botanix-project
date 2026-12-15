@@ -5,6 +5,7 @@
 
 # Local dependencies and generated output
 node_modules/
+agents/pricing-agent/field-map.json
 .eve/
 .output/
 .vercel/
