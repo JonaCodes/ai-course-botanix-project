@@ -8,7 +8,8 @@
     "allowJs": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
-    "noEmit": true
+    "noEmit": true,
+    "allowImportingTsExtensions": true
   },
-  "include": ["agents/botanix/**/*.ts"]
+  "include": ["agents/botanix/**/*.ts", "agents/pricing-agent/**/*.ts"]
 }
