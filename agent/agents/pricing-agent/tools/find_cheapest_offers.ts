@@ -3,7 +3,9 @@ import { z } from "zod";
 import { DEFAULT_PURCHASE_STEP_GRAMS } from "../consts.ts";
 import type { CatalogOffer, CatalogPlant } from "../interfaces.ts";
 import { CatalogReadError, fetchPlantOffers, searchPlants, toPriceOffers } from "../lib/catalog.ts";
+import { checkAgainstSite } from "../lib/check-against-site.ts";
 import { calculateCheapestPurchase } from "../lib/price-calculator.ts";
+import { toGrams } from "../lib/to-grams.ts";
 
 /*
  * The input uses zod because the model needs a JSON schema to call a tool. The price
@@ -12,16 +14,21 @@ import { calculateCheapestPurchase } from "../lib/price-calculator.ts";
  */
 export default defineTool({
   description:
-    "Find the cheapest way to buy an exact quantity of a plant from the Field & Petal catalog. Give the plant name (common or botanical), the grams and, if the user said so, the form and origin. Returns the matching offers and the cheapest purchase, with one line per supplier (grams, base price, discount, line price) as proof. Report the result as is; never recalculate prices.",
+    "Find the cheapest way to buy an exact quantity of a plant from the Field & Petal catalog. Give the plant name (common or botanical), the amount and unit and, if the user said so, the form and origin. If found is false, tell the user the reason and ask, offering the options when given. Returns the matching offers and the cheapest purchase, with one line per supplier (grams, base price, discount, line price) as proof. Report the result as is; never recalculate prices.",
   inputSchema: z.object({
     plant: z.string().min(1).describe("Plant name, common or botanical, e.g. \"centella\" or \"gotu kola\"."),
-    requestedGrams: z.number().int().positive().describe("Exact grams to buy, e.g. 2000 for 2 kg."),
-    form: z.string().optional().describe("Form as written in the catalog, e.g. \"Dry\". Omit for any form."),
+    amount: z.number().positive().describe("Amount exactly as the user said it, e.g. 2 for 2 kg. Do not convert."),
+    unit: z.string().min(1).describe('"g" for grams, "kg" for kilos. Any other unit: copy it as the user said it.'),
+    form: z.string().optional().describe("Form in English, e.g. \"Dry\" or \"Raw\". Omit if the user did not say one."),
     origin: z.string().optional().describe("Country of origin, e.g. \"France\". Omit for any origin."),
     stepGrams: z.number().int().positive().optional()
       .describe(`Purchase step in grams. Omit for ${DEFAULT_PURCHASE_STEP_GRAMS} g.`),
   }),
-  async execute({ plant, requestedGrams, form, origin, stepGrams }) {
+  async execute({ plant, amount, unit, form, origin, stepGrams }) {
+    const quantity = toGrams(amount, unit);
+    if (!quantity.ok || !quantity.grams) return { found: false, reason: quantity.reason, options: quantity.options };
+    const requestedGrams = quantity.grams;
+
     let plants: CatalogPlant[];
     try {
       plants = await searchPlants(plant);
@@ -36,7 +43,9 @@ export default defineTool({
 
     let catalogOffers: CatalogOffer[];
     try {
-      catalogOffers = await fetchPlantOffers(plants[0].id, { form, origin });
+      const names = await checkAgainstSite(plants[0].id, form, origin);
+      if (!names.ok) return { found: false, reason: names.reason, options: names.options, plant: plants[0] };
+      catalogOffers = await fetchPlantOffers(plants[0].id, { form: names.form, origin: names.origin });
     } catch (error) {
       if (error instanceof CatalogReadError) return { found: false, reason: error.message, plant: plants[0] };
       throw error;
