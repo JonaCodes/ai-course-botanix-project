@@ -20,6 +20,7 @@ The price calculator is a **library method, not an agent tool**. The agent's too
 | `consts.ts` | Constants: default purchase step, discount tier, discount cap, cents per dollar, catalog URL |
 | `test/price-calculator.test.ts` | Calculator tests, including the 2 kg dry centella case and a brute-force comparison |
 | `test/catalog.test.ts` | Catalog helper tests, and a placeholder test that the stubs throw |
+| `test/validate-request.test.ts` | Amount, form, origin and plant checks, and the whole tool on the real supplier pages |
 | `agent.ts` | Agent definition (model selection). The framework picks up tools from `tools/` by file name. |
 
 ## How to use it
