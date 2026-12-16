@@ -4,8 +4,8 @@ import { DEFAULT_PURCHASE_STEP_GRAMS } from "../consts.ts";
 import type { CatalogOffer, CatalogPlant } from "../interfaces.ts";
 import { CatalogReadError, fetchPlantOffers, searchPlants, toPriceOffers } from "../lib/catalog.ts";
 import { checkAgainstSite } from "../lib/check-against-site.ts";
-import { calculateCheapestPurchase } from "../lib/price-calculator.ts";
 import { listPlantNames } from "../lib/list-plant-names.ts";
+import { calculateCheapestPurchase } from "../lib/price-calculator.ts";
 import { toGrams } from "../lib/to-grams.ts";
 
 /*
