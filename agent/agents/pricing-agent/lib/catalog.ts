@@ -144,7 +144,7 @@ function settle(parsed: ReturnType<typeof readOffers>): CatalogOffer[] | undefin
   return undefined;
 }
 
-async function readPage(url: string, reader?: CatalogReader): Promise<string> {
+export async function readPage(url: string, reader?: CatalogReader): Promise<string> {
   if (reader?.fetchPage) return reader.fetchPage(url);
   const response = await fetch(url);
   if (!response.ok) throw new CatalogReadError(`Cannot read catalog page (${response.status}).`);

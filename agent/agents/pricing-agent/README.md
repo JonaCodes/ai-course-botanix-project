@@ -13,10 +13,14 @@ The price calculator is a **library method, not an agent tool**. The agent's too
 | `interfaces.ts` | All interfaces: `Offer`, `PriceRequest`, `PurchaseLine`, `PriceResult`, `CatalogPlant`, `OfferFilters`, `CatalogOffer` |
 | `lib/price-calculator.ts` | `calculateCheapestPurchase`, `discountPercent` and `lineCents` |
 | `lib/catalog.ts` | Catalog reading: `searchPlants`, `fetchPlantOffers`, `toPriceOffers`, and `catalogUrl` |
-| `tools/find_cheapest_offers.ts` | The agent's tool: search the plant, read its offers, call the calculator |
+| `lib/to-grams.ts` | `toGrams`: converts g or kg to grams and checks the 100 g step |
+| `lib/check-against-site.ts` | `checkAgainstSite`: checks the form and origin against the plant page (uses `check-names.ts`, `read-options.ts`, `match-name.ts`) |
+| `lib/list-plant-names.ts` | `listPlantNames`: all plant names in the catalog |
+| `tools/find_cheapest_offers.ts` | The agent's tool: convert the amount, search the plant, check form and origin, read its offers, call the calculator |
 | `consts.ts` | Constants: default purchase step, discount tier, discount cap, cents per dollar, catalog URL |
 | `test/price-calculator.test.ts` | Calculator tests, including the 2 kg dry centella case and a brute-force comparison |
 | `test/catalog.test.ts` | Catalog helper tests, and a placeholder test that the stubs throw |
+| `test/validate-request.test.ts` | Amount, form, origin and plant checks, and the whole tool on the real supplier pages |
 | `agent.ts` | Agent definition (model selection). The framework picks up tools from `tools/` by file name. |
 
 ## How to use it
@@ -88,7 +92,7 @@ The method throws a `RangeError` or `Error` with a clear message when the input 
 
    Reading the `data-*` attributes is easier and safer than parsing "$10.00 / kg". Return `[]` when the page says "No matching offers.".
 
-`toPriceOffers` converts `CatalogOffer[]` to the calculator's `Offer[]` (cents to dollars). `tools/find_cheapest_offers.ts` chains search, offers, and the calculator. Several matching plants are returned to the user instead of being priced. A repeated supplier throws `CatalogReadError` and is not priced.
+`toPriceOffers` converts `CatalogOffer[]` to the calculator's `Offer[]` (cents to dollars). `tools/find_cheapest_offers.ts` chains the amount conversion, search, form and origin check, offers, and the calculator. When the amount, plant, form or origin is missing or not in the catalog, it returns `found: false` with a `reason` and, when there are any, the valid `options`. A missing origin searches all origins. Several matching plants are returned to the user instead of being priced. A repeated supplier throws `CatalogReadError` and is not priced.
 
 The catalog server must be running for the tool to work (`agent/supplier-site/server.mjs`, port 4173; the URL is `CATALOG_BASE_URL` in `consts.ts`).
 
