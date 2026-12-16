@@ -14,13 +14,13 @@ import { toGrams } from "../lib/to-grams.ts";
  */
 export default defineTool({
   description:
-    "Find the cheapest way to buy an exact quantity of a plant from the Field & Petal catalog. Give the plant name (common or botanical), the amount and unit and, if the user said so, the form and origin. If found is false, tell the user the reason and ask, offering the options when given. Returns the matching offers and the cheapest purchase, with one line per supplier (grams, base price, discount, line price) as proof. Report the result as is; never recalculate prices.",
+    "Find the cheapest way to buy an exact quantity of a plant from the Field & Petal catalog. Give the plant name (common or botanical), the amount and unit and, if the user said so, the form and origin. If found is false and one of the returned options clearly means what the user said, call again with that option. Otherwise tell the user the reason and ask, offering the options. Never pick an amount or a missing form for the user. Returns the matching offers and the cheapest purchase, with one line per supplier (grams, base price, discount, line price) as proof. Report the result as is; never recalculate prices.",
   inputSchema: z.object({
-    plant: z.string().min(1).describe("Plant name, common or botanical, e.g. \"centella\" or \"gotu kola\"."),
+    plant: z.string().min(1).describe("Plant name in English, common or botanical. Translate it if needed, e.g. \"centella\" or \"gotu kola\"."),
     amount: z.number().positive().describe("Amount exactly as the user said it, e.g. 2 for 2 kg. Do not convert."),
-    unit: z.string().min(1).describe('"g" for grams, "kg" for kilos. Any other unit: copy it as the user said it.'),
-    form: z.string().optional().describe("Form in English, e.g. \"Dry\" or \"Raw\". Omit if the user did not say one."),
-    origin: z.string().optional().describe("Country of origin, e.g. \"France\". Omit for any origin."),
+    unit: z.enum(["g", "kg", "other"]).describe('Grams, kilos, or "other" for any other unit, e.g. pounds. Never convert.'),
+    form: z.string().optional().describe("Form in the catalog's words: \"Dry\" means dried, \"Raw\" means fresh or unprocessed, not dried. If the user said another form, write it in English. Omit if the user did not say one."),
+    origin: z.string().optional().describe("Country of origin in English, e.g. \"France\". Omit for any origin."),
     stepGrams: z.number().int().positive().optional()
       .describe(`Purchase step in grams. Omit for ${DEFAULT_PURCHASE_STEP_GRAMS} g.`),
   }),
