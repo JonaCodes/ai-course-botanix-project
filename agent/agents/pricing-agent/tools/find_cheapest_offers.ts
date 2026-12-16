@@ -5,6 +5,7 @@ import type { CatalogOffer, CatalogPlant } from "../interfaces.ts";
 import { CatalogReadError, fetchPlantOffers, searchPlants, toPriceOffers } from "../lib/catalog.ts";
 import { checkAgainstSite } from "../lib/check-against-site.ts";
 import { calculateCheapestPurchase } from "../lib/price-calculator.ts";
+import { listPlantNames } from "../lib/list-plant-names.ts";
 import { toGrams } from "../lib/to-grams.ts";
 
 /*
@@ -36,7 +37,9 @@ export default defineTool({
       if (error instanceof CatalogReadError) return { found: false, reason: error.message };
       throw error;
     }
-    if (plants.length === 0) return { found: false, reason: `No plant matches "${plant}".` };
+    if (plants.length === 0) {
+      return { found: false, reason: `No plant matches "${plant}".`, options: await listPlantNames() };
+    }
     if (plants.length > 1) {
       return { found: false, reason: "Several plants match. Ask the user which one.", plants };
     }
